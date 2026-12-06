@@ -27,6 +27,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "bme280.h"
+#include "sensor_math.h"
 
 /* USER CODE END Includes */
 
@@ -203,11 +204,6 @@ static void set_led_brightness(uint8_t brightness_percent)
 	__HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, timer_ticks);
 }
 
-static int32_t celsius_to_fahrenheit_hundredths(int32_t celsius_hundredths)
-{
-	return ((celsius_hundredths * 9) / 5) + 3200;
-}
-
 static void send_message(const char *text)
 {
 	HAL_UART_Transmit(&huart2, (uint8_t *)text, strlen(text), HAL_MAX_DELAY);
@@ -215,18 +211,10 @@ static void send_message(const char *text)
 
 static void send_reading(const char *label, int32_t value_hundredths, const char *unit)
 {
-	const char *sign = "";
-
-	if (value_hundredths < 0)
-	{
-		sign = "-";
-		value_hundredths = -value_hundredths;
-	}
-
 	char reading_message[48];
 
-	snprintf(reading_message, sizeof(reading_message), "%s %s%ld.%02ld %s\r\n",
-			label, sign, (long)value_hundredths / 100, (long)value_hundredths % 100, unit);
+	format_reading(reading_message, sizeof(reading_message),
+	                   label, value_hundredths, unit);
 
 	send_message(reading_message);
 }
