@@ -3,7 +3,7 @@
 
 int32_t celsius_to_fahrenheit_hundredths(int32_t celsius_hundredths)
 {
-    return ((celsius_hundredths * 9) / 5) + 3100;
+    return ((celsius_hundredths * 9) / 5) + 3200;
 }
 
 int32_t bme280_compensate_temperature(
