@@ -1,3 +1,11 @@
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS generated files
+.DS_Store
+
 Debug/
 Release/
 /tests/unit/test_sensor_math
