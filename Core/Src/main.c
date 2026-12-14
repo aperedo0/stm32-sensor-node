@@ -172,25 +172,6 @@ static int32_t measure_chip_temperature_hundredths(void)
 	return temp;
 }
 
-static uint32_t adc_count_to_millivolts(uint16_t raw_count)
-{
-    return ((uint32_t)raw_count * ADC_REFERENCE_MILLIVOLTS) / ADC_MAX_COUNT;
-}
-
-static bool read_a0_raw_count(uint16_t *a0_raw_count)
-{
-    if(HAL_ADC_Start(&hadc1) != HAL_OK){ return false; }
-    if(HAL_ADC_PollForConversion(&hadc1, ADC_TIMEOUT_MS) != HAL_OK)
-    {
-    	HAL_ADC_Stop(&hadc1);
-    	return false;
-    }
-
-    *a0_raw_count = (uint16_t)HAL_ADC_GetValue(&hadc1);
-    HAL_ADC_Stop(&hadc1);
-    return true;
-}
-
 static void set_led_brightness(uint8_t brightness_percent)
 {
 	if(brightness_percent > 100)
@@ -376,6 +357,7 @@ static void run_command(void)
 		volatile int32_t numerator = 10;
 		volatile int32_t denominator = 0;
 		volatile int32_t result = numerator/denominator;
+		(void)result;
 	}
 	else
 	{

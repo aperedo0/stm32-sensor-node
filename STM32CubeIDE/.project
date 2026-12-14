@@ -39,7 +39,7 @@
 		<link>
 			<name>tests</name>
 			<type>2</type>
-			<location>/Users/antonioperedo/code/stm32-sensor-node/tests</location>
+			<locationURI>PARENT-1-PROJECT_LOC/tests</locationURI>
 		</link>
 		<link>
 			<name>Drivers/CMSIS/system_stm32f4xx.c</name>
@@ -199,12 +199,12 @@
 		<link>
 			<name>Application/User/Core/bme280.c</name>
 			<type>1</type>
-			<location>/Users/antonioperedo/code/stm32-sensor-node/Core/Src/bme280.c</location>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/bme280.c</locationURI>
 		</link>
 		<link>
 			<name>Application/User/Core/bme280.h</name>
 			<type>1</type>
-			<location>/Users/antonioperedo/code/stm32-sensor-node/Core/Inc/bme280.h</location>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Inc/bme280.h</locationURI>
 		</link>
 		<link>
 			<name>Application/User/Core/freertos.c</name>
@@ -219,7 +219,7 @@
 		<link>
 			<name>Application/User/Core/sensor_math.c</name>
 			<type>1</type>
-			<location>/Users/antonioperedo/code/stm32-sensor-node/Core/Src/sensor_math.c</location>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/sensor_math.c</locationURI>
 		</link>
 		<link>
 			<name>Application/User/Core/stm32f4xx_hal_msp.c</name>
